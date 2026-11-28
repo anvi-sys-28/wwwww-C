@@ -1,0 +1,132 @@
+/* XY BET Live Casino Broadcast Transition Styles */
+
+@keyframes goldGlowPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(255, 214, 0, 0.6),
+      0 0 45px rgba(245, 184, 0, 0.35),
+      inset 0 0 15px rgba(255, 214, 0, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 35px rgba(255, 214, 0, 0.85),
+      0 0 70px rgba(245, 184, 0, 0.5),
+      inset 0 0 25px rgba(255, 214, 0, 0.45);
+  }
+}
+
+@keyframes laserSweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.2);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(0%) scaleX(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(0%) scaleX(1);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes diagonalBeamMove {
+  0% {
+    opacity: 0.15;
+    transform: translateY(-8px) scale(0.98);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(0px) scale(1.02);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-50px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes arcGlowSweep {
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+}
+
+.broadcast-gold-border {
+  animation: goldGlowPulse 2.2s infinite ease-in-out;
+}
+
+.broadcast-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #FFFFFF 0%,
+    #E4E4E7 25%,
+    #FFF8CC 50%,
+    #E4E4E7 75%,
+    #A1A1AA 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 3s infinite linear;
+}
+
+.broadcast-stage-beam {
+  animation: laserSweep 3s infinite ease-in-out;
+}
+
+.broadcast-diagonal-ray {
+  animation: diagonalBeamMove 3s infinite ease-in-out;
+}
+
+.broadcast-particle {
+  animation: particleFloat 3.5s infinite ease-in-out;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .broadcast-gold-border,
+  .broadcast-shimmer-text,
+  .broadcast-stage-beam,
+  .broadcast-diagonal-ray,
+  .broadcast-particle {
+    animation: none !important;
+  }
+}

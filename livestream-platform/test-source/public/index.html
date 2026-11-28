@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="match-id" id="meta-match-id" content="match-cricket-2026-001">
+  <title id="page-title">ICC Live Score - IND vs AUS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="header-banner">
+    <div class="logo">🏏 Authorized Cricket Live Feed</div>
+    <div class="auth-badge">✓ Permitted Source Feed</div>
+  </div>
+
+  <main class="container">
+    <!-- Match Card -->
+    <div class="match-card">
+      <div class="match-meta">
+        <h1 id="match-title" class="match-title">ICC World Championship: India vs Australia</h1>
+        <span id="match-status" class="status-badge live">LIVE - 1st Innings</span>
+      </div>
+
+      <div class="teams-container">
+        <div class="team-block batting">
+          <div class="team-flag">🇮🇳</div>
+          <div>
+            <div id="batting-team" class="team-name">India</div>
+            <div class="team-role">Batting</div>
+          </div>
+        </div>
+
+        <div class="vs-badge">VS</div>
+
+        <div class="team-block bowling">
+          <div class="team-flag">🇦🇺</div>
+          <div>
+            <div id="bowling-team" class="team-name">Australia</div>
+            <div class="team-role">Bowling</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Scoreboard -->
+      <div class="scoreboard">
+        <div class="score-primary">
+          <span id="score-runs" class="score-big">154</span>
+          <span class="score-slash">/</span>
+          <span id="score-wickets" class="score-big">3</span>
+        </div>
+
+        <div class="score-details">
+          <div class="detail-item">
+            <span class="detail-label">OVERS</span>
+            <span id="score-overs" class="detail-value">16.4</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">RUN RATE</span>
+            <span id="run-rate" class="detail-value">9.24</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">PROJ. SCORE</span>
+            <span id="projected-score" class="detail-value">185</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commentary Bar -->
+      <div class="commentary-box">
+        <div class="commentary-label">LAST BALL</div>
+        <div id="recent-ball-commentary" class="commentary-text">Single taken to deep mid-wicket by Kohli</div>
+      </div>
+    </div>
+
+    <!-- Simulator Controls for Testing Real-Time Observer -->
+    <div class="controls-card">
+      <div class="controls-header">
+        <h3>🧪 Real-Time Test Simulation Controls</h3>
+        <p>Use these buttons or toggle auto-play to trigger real-time DOM mutations and network feed events.</p>
+      </div>
+
+      <div class="buttons-grid">
+        <button id="btn-dot" class="btn btn-secondary">Dot Ball (0)</button>
+        <button id="btn-single" class="btn btn-primary">+1 Single</button>
+        <button id="btn-two" class="btn btn-primary">+2 Runs</button>
+        <button id="btn-four" class="btn btn-four">Four! (+4)</button>
+        <button id="btn-six" class="btn btn-six">SIX! (+6)</button>
+        <button id="btn-wicket" class="btn btn-wicket">Wicket! (W)</button>
+        <button id="btn-reset" class="btn btn-reset">↺ Reset Match</button>
+      </div>
+
+      <div class="auto-toggle-box">
+        <label class="switch">
+          <input type="checkbox" id="auto-play-toggle">
+          <span class="slider round"></span>
+        </label>
+        <span class="toggle-label">Auto-Simulate Match (Ball update every 3s)</span>
+        <span id="timer-display" class="timer-pill">Auto-Sim: Paused (Manual Mode)</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

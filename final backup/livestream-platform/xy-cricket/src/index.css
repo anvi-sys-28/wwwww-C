@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#f1f5f9] text-slate-900;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.6s infinite ease-in-out;
+}
+
+@keyframes score-tick {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.03); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.score-updated {
+  animation: score-tick 0.5s ease-out;
+}
+
+/* ========================================================
+   CASINO & BETTING SPECTACULAR ANIMATIONS
+   ======================================================== */
+
+/* Ringing bell animation for BETTING button */
+@keyframes bell-ring {
+  0% { transform: rotate(0); }
+  10% { transform: rotate(20deg) scale(1.1); }
+  20% { transform: rotate(-18deg) scale(1.1); }
+  30% { transform: rotate(15deg); }
+  40% { transform: rotate(-12deg); }
+  50% { transform: rotate(8deg); }
+  60% { transform: rotate(-4deg); }
+  70% { transform: rotate(0); }
+  100% { transform: rotate(0); }
+}
+
+.animate-bell-ring {
+  transform-origin: top center;
+  animation: bell-ring 1.8s infinite ease-in-out;
+}
+
+/* Casino button continuous golden glow */
+@keyframes gold-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5), 0 0 30px rgba(234, 179, 8, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.9), 0 0 50px rgba(234, 179, 8, 0.6);
+  }
+}
+
+.animate-gold-glow {
+  animation: gold-glow-pulse 2s infinite ease-in-out;
+}
+
+/* Casino 3D text styling for "WELCOME" */
+.casino-3d-gold {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef08a 25%, #facc15 50%, #ca8a04 80%, #854d0e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 0 #713f12)
+          drop-shadow(0 8px 0 #582f07)
+          drop-shadow(0 12px 14px rgba(0, 0, 0, 0.9));
+}
+
+/* Casino red ribbon 3D banner */
+.casino-ribbon-red {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 40%, #b91c1c 80%, #7f1d1d 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Sunburst light rays rotating */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* 3D Coin tumbling animation */
+@keyframes coin-flip {
+  0% { transform: translateY(0) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: translateY(-15px) rotateY(180deg) rotateZ(10deg); }
+  100% { transform: translateY(0) rotateY(360deg) rotateZ(0deg); }
+}
+
+.animate-coin-flip {
+  animation: coin-flip 3s ease-in-out infinite;
+}
+
+/* Floating poker chip */
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-20px) rotate(15deg) scale(1.05); }
+}
+
+.animate-chip-float {
+  animation: chip-float 4s ease-in-out infinite;
+}
+
+/* Shimmer gleam sweep across banner */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  100% { transform: translateX(250%) skewX(-25deg); }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 2.8s infinite ease-in-out;
+}
+
+/* ========================================================
+   PARIMATCH THEME SPECIFIC STYLES
+   ======================================================== */
+.parimatch-bg {
+  background-color: #0b0c10;
+}
+
+.parimatch-surface {
+  background-color: #14161d;
+}
+
+.parimatch-surface-hover:hover {
+  background-color: #1c1f29;
+}
+
+.parimatch-border {
+  border-color: #222530;
+}
+
+.parimatch-yellow {
+  color: #ffde00;
+}
+
+.parimatch-btn-yellow {
+  background-color: #ffde00;
+  color: #000000;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.parimatch-btn-yellow:hover {
+  background-color: #ffe633;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 222, 0, 0.35);
+}
+
+.parimatch-btn-yellow:active {
+  transform: translateY(1px);
+}
+
+/* Hide scrollbar for clean horizontal scrolls */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Wheel rotation animation */
+@keyframes spin-bonus-wheel {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-wheel-spin {
+  animation: spin-bonus-wheel 20s linear infinite;
+}

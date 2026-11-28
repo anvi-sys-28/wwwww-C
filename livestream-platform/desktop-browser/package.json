@@ -1,0 +1,18 @@
+{
+  "name": "livestream-browser",
+  "version": "1.0.0",
+  "description": "Chromium Desktop Browser with DOM & Network Monitoring for LiveStream Data",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "electron test/test-extraction-e2e.js && electron test/test-multi-match-e2e.js && electron test/test-crex-extraction.js"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}

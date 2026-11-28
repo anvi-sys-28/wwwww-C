@@ -1,0 +1,33 @@
+{
+  "name": "livestream-platform",
+  "version": "1.0.0",
+  "description": "LiveStream Browser – Real-Time Web Data Monitoring & Transfer Platform",
+  "private": true,
+  "workspaces": [
+    "desktop-browser",
+    "backend",
+    "dashboard",
+    "test-source",
+    "xy-cricket"
+  ],
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix dashboard install && npm --prefix desktop-browser install && npm --prefix test-source install",
+    "dev:test-source": "npm --prefix test-source start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:dashboard": "npm --prefix dashboard run dev",
+    "dev:browser": "npm --prefix desktop-browser start",
+    "test": "npm --prefix backend test"
+  },
+  "keywords": [
+    "electron",
+    "chromium",
+    "cdp",
+    "mutation-observer",
+    "socket.io",
+    "react",
+    "vite",
+    "realtime-monitoring"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "MIT"
+}

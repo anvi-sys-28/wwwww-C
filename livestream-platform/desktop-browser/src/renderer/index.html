@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveStream Browser</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Top Navigation Frame -->
+  <header class="browser-header">
+    <!-- Tabs Bar -->
+    <div class="tabs-container">
+      <div id="tabs-list" class="tabs-list">
+        <!-- Rendered dynamically -->
+      </div>
+      <button id="btn-new-tab" class="btn-icon" title="New Tab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+    </div>
+
+    <!-- Toolbar / Address Bar -->
+    <div class="toolbar">
+      <div class="nav-controls">
+        <button id="btn-back" class="btn-icon" title="Back" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button id="btn-forward" class="btn-icon" title="Forward" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button id="btn-reload" class="btn-icon" title="Reload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+        </button>
+      </div>
+
+      <!-- Address Input -->
+      <form id="address-form" class="address-container">
+        <span class="url-protocol-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </span>
+        <input type="text" id="address-bar" placeholder="Enter URL (e.g. https://crex.com/cricket-live-score)" spellcheck="false" autocomplete="off" />
+        <div id="loading-spinner" class="loading-spinner hidden"></div>
+      </form>
+
+      <!-- Monitoring & Tools Controls -->
+      <div class="tool-controls">
+        <button id="btn-quick-crex-live" class="tool-btn" style="background: rgba(239, 68, 68, 0.15); color: #f43f5e; border: 1px solid rgba(239, 68, 68, 0.3);" title="Open Live Cricket Scores (/cricket-live-score)">
+          <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#ef4444; margin-right:4px;"></span>
+          <span>Live Matches</span>
+        </button>
+
+        <button id="btn-element-picker" class="tool-btn picker-btn" title="Inspect & Pick Element on page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
+          <span>Pick Element</span>
+        </button>
+
+        <div id="backend-status-pill" class="status-pill offline" title="Backend Server Status">
+          <span class="status-dot"></span>
+          <span id="backend-status-text">Backend: Connecting</span>
+        </div>
+
+        <button id="btn-toggle-devpanel" class="tool-btn active" title="Toggle Developer Monitoring Panel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+          <span>Dev Panel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Area (WebContentsView is placed here programmatically) -->
+  <div id="browser-main" class="browser-main">
+    <div id="web-placeholder" class="web-placeholder">
+      <!-- Empty space where WebContentsView renders -->
+    </div>
+
+    <!-- Developer Monitoring Panel (Right Dock) -->
+    <aside id="dev-panel" class="dev-panel">
+      <!-- Panel Tabs -->
+      <div class="panel-nav">
+        <button class="panel-tab active" data-tab="dom">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>DOM Monitors</span>
+          <span id="dom-monitors-count" class="badge">8</span>
+        </button>
+        <button class="panel-tab" data-tab="network">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>Network (CDP)</span>
+          <span id="network-count" class="badge">0</span>
+        </button>
+        <button class="panel-tab" data-tab="extractor">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Data Extractor</span>
+        </button>
+        <button class="panel-tab" data-tab="console">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <span>Event Console</span>
+          <span id="events-count" class="badge">0</span>
+        </button>
+      </div>
+
+      <!-- Tab Content 1: DOM Monitors -->
+      <section id="tab-dom" class="panel-content active">
+        <div class="panel-section-header">
+          <div>
+            <h4>Configured DOM Targets</h4>
+            <span class="subtext">Observing real-time text & attribute mutations</span>
+          </div>
+          <button id="btn-add-selector-modal" class="btn-small-primary">+ Add Selector</button>
+        </div>
+
+        <!-- Add Custom Selector Input Form -->
+        <div id="add-selector-box" class="add-box hidden">
+          <div class="input-row">
+            <input type="text" id="custom-field-name" placeholder="Field name (e.g. runs)" />
+            <select id="custom-data-type">
+              <option value="string">String</option>
+              <option value="number">Number</option>
+              <option value="float">Float</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <input type="text" id="custom-selector" placeholder="CSS Selector (e.g. #score-runs)" />
+            <button id="btn-save-custom-selector" class="btn-small-primary">Watch</button>
+            <button id="btn-cancel-custom-selector" class="btn-small-secondary">Cancel</button>
+          </div>
+        </div>
+
+        <div id="dom-targets-list" class="items-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Tab Content 2: Network Inspector (CDP) -->
+      <section id="tab-network" class="panel-content">
+        <div class="panel-section-header">
+          <div class="network-filter-row">
+            <input type="text" id="net-search" placeholder="Filter requests..." />
+            <button id="btn-clear-network" class="btn-small-secondary">Clear</button>
+          </div>
+        </div>
+        <div class="network-status-bar">
+          <span class="auth-security-pill">🛡️ Strict Sanitizer: Headers & Cookies Redacted</span>
+        </div>
+        <div id="network-table-container" class="network-table-wrap">
+          <table class="net-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Resource / URL</th>
+                <th>Type</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="network-logs-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab Content 3: Data Extractor -->
+      <section id="tab-extractor" class="panel-content">
+        <div class="panel-section-header">
+          <div>
+            <h4>Configurable Field-to-Selector Extractor</h4>
+            <span class="subtext">Map webpage elements to standardized cricket data model</span>
+          </div>
+          <div class="action-btn-group">
+            <button id="btn-load-defaults" class="btn-small-secondary" title="Restore simulator CSS selectors">Defaults</button>
+            <button id="btn-test-extract" class="btn-small-primary">Extract Now</button>
+          </div>
+        </div>
+
+        <!-- Continuous Stream Control Card -->
+        <div class="stream-control-card">
+          <div class="stream-control-left">
+            <label class="stream-toggle-label">
+              <input type="checkbox" id="stream-auto-toggle" checked />
+              <span class="stream-toggle-text">Continuous Stream to XY Cricket</span>
+            </label>
+            <span id="stream-status-pill" class="stream-pill live">● STREAMING ACTIVE (2s)</span>
+          </div>
+          <div class="stream-control-right">
+            <span class="subtext">Target Match ID:</span>
+            <input type="text" id="stream-target-match-id" class="input-match-id" placeholder="Auto-detected match ID" value="" />
+          </div>
+        </div>
+
+        <!-- Field to Selector Mapping Table -->
+        <div class="extractor-mapping-card">
+          <div class="card-header-row">
+            <h5>Field-to-Selector Configuration (8 Fields)</h5>
+            <span id="extractor-match-badge" class="badge-neutral">0/8 matched</span>
+          </div>
+          <div id="extractor-mapping-rows" class="mapping-rows">
+            <!-- Dynamically populated for match_name, batting_team, bowling_team, runs, wickets, overs, run_rate, match_status -->
+          </div>
+        </div>
+
+        <!-- Selector Debugger & Diagnostics -->
+        <div class="extractor-debug-card">
+          <div class="card-header-row">
+            <h5>DOM Selector Diagnostics & Error Tracker</h5>
+            <span class="subtext">Real-time match count & resolution status</span>
+          </div>
+          <div class="debug-table-wrap">
+            <table class="debug-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Selector</th>
+                  <th>Matched?</th>
+                  <th>Count</th>
+                  <th>Extracted Value</th>
+                  <th>Diagnostic / Error</th>
+                </tr>
+              </thead>
+              <tbody id="extractor-debug-body">
+                <tr>
+                  <td colspan="6" class="empty-cell">Click "Extract Now" to run DOM diagnostics...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Standardized JSON Output -->
+        <div class="extractor-output-card">
+          <div class="card-header-row">
+            <h5>Standardized JSON Payload</h5>
+            <button id="btn-send-extracted" class="btn-small-secondary">Send to Backend</button>
+          </div>
+          <pre id="extracted-preview-json" class="json-box">// Click "Extract Now" to extract live DOM values...</pre>
+        </div>
+      </section>
+
+      <!-- Tab Content 4: Event Console -->
+      <section id="tab-console" class="panel-content">
+        <div class="panel-section-header">
+          <div>
+            <h4>Dispatched Event Stream</h4>
+            <span class="subtext">Standardized JSON events transmitted to backend</span>
+          </div>
+          <button id="btn-force-sync" class="btn-small-primary">Force Sync</button>
+        </div>
+
+        <div id="events-stream-list" class="events-stream">
+          <!-- Dynamically populated with sent JSON events -->
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Picked Element Field Assignment Modal -->
+  <div id="modal-field-assign" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4>🎯 Assign Picked Element to JSON Field</h4>
+        <button id="btn-close-assign-modal" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form-row">
+          <label class="modal-label">Selected Element Text:</label>
+          <div id="picked-element-text-preview" class="code-preview-box">Loading...</div>
+        </div>
+        <div class="modal-form-row">
+          <label class="modal-label">Captured CSS Selector:</label>
+          <div class="selector-input-wrap">
+            <input type="text" id="picked-element-selector" class="input-text" />
+            <button id="btn-test-picked-selector" class="btn-small-secondary">Test</button>
+          </div>
+          <div id="picked-selector-status" class="test-status-pill"></div>
+        </div>
+        <div class="modal-form-row">
+          <label class="modal-label">Assign to Standardized Cricket Field:</label>
+          <select id="picked-target-field" class="input-select">
+            <option value="match_name">match_name (string) — e.g. "India vs Australia"</option>
+            <option value="batting_team">batting_team (string) — e.g. "India"</option>
+            <option value="bowling_team">bowling_team (string) — e.g. "Australia"</option>
+            <option value="runs">runs (number) — e.g. 154</option>
+            <option value="wickets">wickets (number) — e.g. 3</option>
+            <option value="overs">overs (string) — e.g. "16.4"</option>
+            <option value="run_rate">run_rate (float) — e.g. 9.24</option>
+            <option value="match_status">match_status (string) — e.g. "LIVE - 1st Innings"</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-assign" class="btn-small-secondary">Cancel</button>
+        <button id="btn-confirm-assign" class="btn-small-primary">Save Mapping & Extract</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
