@@ -1,0 +1,8 @@
+# pipe.pkl was pickled with scikit-learn 1.5.1; newer versions warn or fail to load it. Needs Python <= 3.12.
+scikit-learn==1.5.1
+pandas
+numpy
+fastapi
+uvicorn
+# Streamlit UI (app.py) only
+streamlit

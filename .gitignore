@@ -1,0 +1,17 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Next.js and build outputs
+.next/
+**/.next/
+.cache/
+**/.cache/
+
+# Debug and OS logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+.DS_Store
+Thumbs.db

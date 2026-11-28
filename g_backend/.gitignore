@@ -1,0 +1,20 @@
+# dependencies
+node_modules
+
+# build outputs
+dist/
+build/
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# logs & temporary files
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# python (ml/ipl-win-predictor)
+.venv/
+__pycache__/
